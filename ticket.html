@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Электронный билет</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: #111;
+    margin: 0;
+    padding: 48px 56px;
+    background: #fff;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 22px;
+    color: #111;
+  }
+  .logo .mark {
+    width: 28px;
+    height: 28px;
+    background: #f14635;
+    border-radius: 50%;
+    margin-right: 8px;
+    display: inline-block;
+  }
+  .label {
+    color: #9aa0a6;
+    font-size: 12px;
+    margin-bottom: 4px;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 220px 220px 260px 1fr;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+  .block-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 24px 0 14px;
+  }
+  .journey-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 28px 0 16px;
+  }
+  .journey-title .light { font-weight: 400; }
+  .segment {
+    display: grid;
+    grid-template-columns: 40px 140px 220px 260px 1fr;
+    gap: 16px;
+    padding: 10px 0;
+    position: relative;
+  }
+  .dots {
+    position: relative;
+    width: 20px;
+  }
+  .dots::before {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dotted #cfd3d7;
+  }
+  .dots .plane {
+    position: absolute;
+    left: 0;
+    top: 32px;
+    width: 20px;
+    height: 20px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    font-size: 14px;
+  }
+  .time {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .date {
+    color: #9aa0a6;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .city {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .airport {
+    color: #9aa0a6;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .flight-no {
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .flight-info {
+    color: #111;
+    font-size: 13px;
+    margin-top: 2px;
+  }
+  .bag {
+    font-size: 13px;
+    color: #111;
+  }
+  .time-group { display: flex; flex-direction: column; gap: 24px; }
+  .time-group .slot { display: flex; flex-direction: column; }
+  .city-group { display: flex; flex-direction: column; gap: 24px; }
+  .city-group .slot { display: flex; flex-direction: column; }
+  .connection {
+    background: #f4f5f7;
+    padding: 12px 16px;
+    margin: 10px 0 10px 56px;
+    border-radius: 2px;
+  }
+  .connection .label-en { font-weight: 700; font-size: 13px; }
+  .connection .dur { color: #111; font-size: 13px; margin-top: 2px; }
+  .cost-block {
+    background: #f4f5f7;
+    padding: 20px 24px;
+    margin-top: 30px;
+  }
+  .cost-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 24px;
+    margin-bottom: 8px;
+    font-size: 14px;
+  }
+  .cost-row .k { color: #9aa0a6; }
+  .cost-row.total { margin-top: 10px; font-weight: 700; }
+  .cost-row.total .k { color: #111; }
+  .footer-page {
+    text-align: center;
+    color: #9aa0a6;
+    font-size: 13px;
+    margin-top: 120px;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Электронный билет</h1>
+  <div class="logo"><span class="mark"></span>Kaspi.kz</div>
+</div>
+
+<div class="row">
+  <div>
+    <div class="label">Дата оформления</div>
+    <div>14.04.2026</div>
+  </div>
+  <div>
+    <div class="label">Номер брони</div>
+    <div>U7C7V2</div>
+  </div>
+</div>
+
+<div class="block-title">Взрослый</div>
+
+<div class="row">
+  <div>
+    <div class="label">Имя</div>
+    <div>AIZAT</div>
+  </div>
+  <div>
+    <div class="label">Фамилия</div>
+    <div>KUSSAINOV</div>
+  </div>
+  <div>
+    <div class="label">Документ</div>
+    <div>N17170923</div>
+  </div>
+  <div>
+    <div class="label">Билет</div>
+    <div>235-2297967938</div>
+  </div>
+</div>
+
+<div class="journey-title">Астана, 14 апр — Женева, 15 апр, <span class="light">в пути 18ч 40м</span></div>
+
+<!-- Segment 1: details from image 2 -->
+<div class="segment">
+  <div class="dots"><div class="plane">✈</div></div>
+  <div class="time-group">
+    <div class="slot">
+      <div class="time">17:55</div>
+      <div class="date">14 апр, вт</div>
+    </div>
+    <div class="slot">
+      <div class="time">21:50</div>
+      <div class="date">14 апр, вт</div>
+    </div>
+  </div>
+  <div class="city-group">
+    <div class="slot">
+      <div class="city">Астана</div>
+      <div class="airport">Нурсултан Назарбаев Аэропорт, NQZ</div>
+    </div>
+    <div class="slot">
+      <div class="city">Стамбул</div>
+      <div class="airport">Стамбул, IST</div>
+    </div>
+  </div>
+  <div>
+    <div class="flight-no">TK-355</div>
+    <div class="flight-info">Turkish Airlines,<br>Самолет AIRBUS INDUSTRIE A330-300,<br>Эконом (H)</div>
+  </div>
+  <div class="bag">
+    Ручная кладь 1x8 кг (45x35x15)<br>
+    Багаж 1x 23 кг
+  </div>
+</div>
+
+<div class="connection">
+  <div class="label-en">Connection in Стамбул</div>
+  <div class="dur">9ч 35м</div>
+</div>
+
+<!-- Segment 2: unchanged -->
+<div class="segment">
+  <div class="dots"><div class="plane">✈</div></div>
+  <div class="time-group">
+    <div class="slot">
+      <div class="time">07:25</div>
+      <div class="date">15 апр, ср</div>
+    </div>
+    <div class="slot">
+      <div class="time">09:35</div>
+      <div class="date">15 апр, ср</div>
+    </div>
+  </div>
+  <div class="city-group">
+    <div class="slot">
+      <div class="city">Стамбул</div>
+      <div class="airport">Стамбул, IST</div>
+    </div>
+    <div class="slot">
+      <div class="city">Женева</div>
+      <div class="airport">Женева, GVA</div>
+    </div>
+  </div>
+  <div>
+    <div class="flight-no">TK-1917</div>
+    <div class="flight-info">Turkish Airlines,<br>Самолет BOEING 737MAX,<br>Эконом (H)</div>
+  </div>
+  <div class="bag">
+    Ручная кладь 1x8 кг (45x35x15)<br>
+    Багаж 1x 23 кг
+  </div>
+</div>
+
+<div class="cost-block">
+  <div style="font-weight:700; font-size:18px; margin-bottom:14px;">Стоимость за пассажира</div>
+  <div class="cost-row"><div class="k">Дополнительная услуга</div><div>348 741 KZT</div></div>
+  <div class="cost-row"><div class="k">Таксы и сборы</div><div>79 895 KZT</div></div>
+  <div class="cost-row total"><div class="k">Итоговая стоимость</div><div>428 636 KZT <span style="color:#9aa0a6; font-weight:400;">( без НДС )</span></div></div>
+</div>
+
+<div class="footer-page">Страница 1 из 2</div>
+
+</body>
+</html>
